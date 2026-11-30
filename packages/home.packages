@@ -1,0 +1,54 @@
+# Creative Tools
+blender
+
+# AMDGPU and ROCm
+hipblas
+hipfft
+hiprand
+hipsolver
+hipsparse
+rocm
+rocm-clinfo
+rocm-hip
+rocm-opencl
+rocm-runtime
+rocm-smi
+rocminfo
+
+# Gaming and Compatibility
+gamemode
+gamemode.i686
+gamescope
+lutris
+mangohud
+mangohud.i686
+mesa-dri-drivers.i686
+mesa-vulkan-drivers.i686
+pipewire-alsa.i686
+protontricks
+steam-devices
+vkBasalt
+vkBasalt.i686
+vulkan-loader.i686
+wine
+winetricks
+
+# Hyprland Companions
+SwayNotificationCenter
+blueman
+brightnessctl
+cliphist
+foot
+fuzzel
+grim
+kitty
+mako
+network-manager-applet
+pavucontrol
+playerctl
+qt5ct
+qt6ct
+slurp
+waybar
+wl-clipboard
+wofi

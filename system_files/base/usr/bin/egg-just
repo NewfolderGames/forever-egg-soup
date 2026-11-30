@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Entrypoint
+exec /usr/bin/just --justfile /usr/share/forever-egg-soup/just/00-main.just --working-directory "$PWD" "$@"

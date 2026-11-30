@@ -1,0 +1,9 @@
+# System Services
+enable systemd-homed.service
+enable systemd-homed-activate.service
+enable systemd-sysext.service
+
+# Homebrew Services
+enable brew-setup.service
+enable brew-update.timer
+enable brew-upgrade.timer

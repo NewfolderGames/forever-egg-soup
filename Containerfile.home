@@ -1,0 +1,16 @@
+ARG BASE_IMAGE=localhost/forever-egg-soup-base:45
+FROM ${BASE_IMAGE}
+
+# System Files and Package Lists
+COPY system_files/home/ /
+COPY packages/home.flatpaks /usr/share/forever-egg-soup/flatpaks/home.flatpaks
+
+# Image Build
+RUN --mount=type=bind,src=scripts,dst=/tmp/build/scripts,ro \
+    --mount=type=bind,src=packages,dst=/tmp/build/packages,ro \
+    --mount=type=bind,src=repos,dst=/tmp/build/repos,ro \
+    /tmp/build/scripts/build-home.sh
+
+# Image Metadata
+LABEL org.opencontainers.image.title="forever-egg-soup-home" \
+      org.opencontainers.image.description="Fedora 45 bootc home image with Hyprland, ROCm, creative tools, and gaming"

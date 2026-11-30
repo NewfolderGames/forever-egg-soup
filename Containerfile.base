@@ -1,0 +1,19 @@
+ARG FEDORA_VERSION=45
+FROM quay.io/fedora/fedora-kinoite:${FEDORA_VERSION}
+
+# Homebrew Layer
+COPY --from=ghcr.io/ublue-os/brew:latest /system_files /
+
+# System Files and Package Lists
+COPY system_files/base/ /
+COPY packages/base.flatpaks /usr/share/forever-egg-soup/flatpaks/base.flatpaks
+COPY packages/brew.packages /usr/share/forever-egg-soup/brew/brew.packages
+
+# Image Build
+RUN --mount=type=bind,src=scripts,dst=/tmp/build/scripts,ro \
+    --mount=type=bind,src=packages,dst=/tmp/build/packages,ro \
+    /tmp/build/scripts/build-base.sh
+
+# Image Metadata
+LABEL org.opencontainers.image.title="forever-egg-soup-base" \
+      org.opencontainers.image.description="Fedora 45 bootc base desktop and development image"

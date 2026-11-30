@@ -1,0 +1,2 @@
+# NT Synchronization Device Permissions
+KERNEL=="ntsync", MODE="0666"
