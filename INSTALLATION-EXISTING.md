@@ -138,7 +138,7 @@ Existing Homebrew packages under `/home/linuxbrew/.linuxbrew` and existing Flatp
 
 1. Log out and back in so `render` and `video` group memberships, `environment.d` variables, and KDE Fcitx5 Wayland settings take effect.
 2. Open **System Settings** -> **Keyboard** -> **Virtual Keyboard**, confirm **Fcitx 5** is active, and verify Hangul works in `fcitx5-configtool`.
-3. Run `rocminfo` to verify AMDGPU compute access, then enable **HIP** inside Blender under **Edit** -> **Preferences** -> **System**.
+3. Run `vulkaninfo --summary` to verify AMDGPU Vulkan support.
 4. Verify `/dev/ntsync` exists and test Steam, Gamescope, and Hyprland from SDDM.
 
 ### 5. Optional: Migrate an Existing User to `systemd-homed`

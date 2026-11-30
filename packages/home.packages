@@ -1,20 +1,3 @@
-# Creative Tools
-blender
-
-# AMDGPU and ROCm
-hipblas
-hipfft
-hiprand
-hipsolver
-hipsparse
-rocm
-rocm-clinfo
-rocm-hip
-rocm-opencl
-rocm-runtime
-rocm-smi
-rocminfo
-
 # Gaming and Compatibility
 gamemode
 gamemode.i686

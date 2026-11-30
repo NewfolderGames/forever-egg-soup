@@ -1,4 +1,4 @@
-# AMDGPU and ROCm Group Setup
+# AMDGPU Group Setup
 
 setup-amdgpu:
   #!/usr/bin/env bash
@@ -9,7 +9,6 @@ setup-amdgpu:
   else
     sudo usermod -aG render,video "$target_user"
   fi
-  rocminfo | head -n 40 || true
 
 # Verification
 
@@ -17,7 +16,7 @@ verify-home: verify-base
   #!/usr/bin/env bash
   set -euo pipefail
   commands=(
-    hyprland waybar blender unityhub rocminfo steam gamescope
+    hyprland waybar unityhub steam gamescope
     gamemoderun mangohud wine winetricks protontricks
   )
   for cmd in "${commands[@]}"; do

@@ -67,6 +67,7 @@ check-packages variant="home":
       command -v "$cmd" >/dev/null 2>&1 || { echo "Missing base command: $cmd" >&2; exit 1; }
     done
     test -f /usr/share/homebrew.tar.zst
+    pkg-config --exists fontconfig
     test -f /usr/lib/environment.d/50-fcitx5.conf
     test -f /usr/lib/modules-load.d/ntsync.conf
     test -f /usr/lib/udev/rules.d/60-ntsync.rules
@@ -85,7 +86,7 @@ check-packages variant="home":
     egg-just verify-base >/dev/null
     if [[ "$TARGET_VARIANT" == "home" ]]; then
       home_cmds=(
-        hyprland waybar blender unityhub rocminfo steam gamescope
+        hyprland waybar unityhub steam gamescope
         gamemoderun mangohud wine winetricks protontricks
       )
       for cmd in "${home_cmds[@]}"; do
@@ -94,6 +95,7 @@ check-packages variant="home":
       getcap /usr/bin/gamescope | grep -q "cap_sys_nice=eip"
       test -f /usr/lib/sysctl.d/70-gaming.conf
       test -f /etc/security/limits.d/99-gaming-nofile.conf
+      grep -q "org.blender.Blender" /usr/share/forever-egg-soup/flatpaks/home.flatpaks
       egg-just --list | grep -q "onboard-home"
       egg-just verify-home >/dev/null
     fi

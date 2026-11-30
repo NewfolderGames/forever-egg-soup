@@ -13,4 +13,4 @@ RUN --mount=type=bind,src=scripts,dst=/tmp/build/scripts,ro \
 
 # Image Metadata
 LABEL org.opencontainers.image.title="forever-egg-soup-home" \
-      org.opencontainers.image.description="Fedora 45 bootc home image with Hyprland, ROCm, creative tools, and gaming"
+      org.opencontainers.image.description="Fedora 45 bootc home image with Hyprland, AMDGPU, creative tools, and gaming"

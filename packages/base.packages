@@ -37,6 +37,8 @@ zoxide
 bzip2-devel
 dbus-devel
 elfutils-libelf-devel
+fontconfig
+fontconfig-devel
 libcurl-devel
 libffi-devel
 libxml2-devel

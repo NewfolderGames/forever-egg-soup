@@ -11,7 +11,7 @@ The build workstation must have `podman`, `just`, `sudo` privileges, and at leas
 Two image variants exist:
 
 - `base`: Fedora 45 KDE Plasma, development toolchains, container tools, Flatpak, Fcitx5 with Hangul, and Homebrew.
-- `home`: Everything in `base`, plus Hyprland, AMDGPU ROCm compute libraries, creative tools, and gaming setups.
+- `home`: Everything in `base`, plus Hyprland, AMDGPU graphics drivers, creative tools, and gaming setups.
 
 ---
 
@@ -139,15 +139,14 @@ Wait until `brew-setup.service` finishes unpacking `/home/linuxbrew/.linuxbrew` 
 - **Portable services (`portablectl`)**: Place portable service images under `/var/lib/portables/` and attach them with `sudo portablectl attach <image>`.
 - **Rootless Podman Quadlet**: Place `.container`, `.network`, or `.volume` unit files under `~/.config/containers/systemd/` and run `systemctl --user daemon-reload`.
 
-### 5. Verify `home` Image Features (Hyprland, ROCm, Gaming)
+### 5. Verify `home` Image Features (Hyprland, AMDGPU, Gaming)
 
 Skip this section if you installed the `base` image.
 
 1. **Hyprland session**: Select **Hyprland** or **Hyprland (uwsm-managed)** on the SDDM login screen.
-2. **AMDGPU and ROCm**: Log out and log back in after `egg-just setup-amdgpu` adds `render` and `video` groups, then run `rocminfo` to confirm your GPU agent appears.
-3. **Blender HIP rendering**: Open Blender, open **Edit** -> **Preferences** -> **System**, select **HIP**, and enable your AMD GPU device.
-4. **Steam, `ntsync`, and Gamescope**: Verify `/dev/ntsync` exists with `ls -l /dev/ntsync`, launch Steam, and use `gamescope` or **ProtonPlus** to manage Proton versions.
-5. **Unity Hub**: Launch `unityhub` from the application menu or terminal to sign in and install your Unity Editor versions.
+2. **AMDGPU graphics**: Log out and log back in after `egg-just setup-amdgpu` adds `render` and `video` groups, then run `vulkaninfo --summary` to confirm your AMD GPU appears.
+3. **Steam, `ntsync`, and Gamescope**: Verify `/dev/ntsync` exists with `ls -l /dev/ntsync`, launch Steam, and use `gamescope` or **ProtonPlus** to manage Proton versions.
+4. **Unity Hub**: Launch `unityhub` from the application menu or terminal to sign in and install your Unity Editor versions.
 
 ### 6. Optional: Point Future Updates to a Remote Registry
 
